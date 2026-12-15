@@ -148,6 +148,18 @@ module.exports = async function handler(req, res) {
             }
         };
 
+        // Con el correo activado (ver api/stripe-webhook.mjs), avisar junto al botón de pagar
+        // de que la plantilla llega al email que escriban, para que lo pongan bien.
+        var hasDigital = purchasedSlugs.some(function (s) { return productMap[s].type === 'digital'; });
+        var emailEnabled = !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD && process.env.STRIPE_WEBHOOK_SECRET);
+        if (hasDigital && emailEnabled) {
+            sessionOptions.custom_text = {
+                submit: {
+                    message: 'Te enviaré la plantilla al correo que pongas arriba, así la tendrás siempre guardada ♡ Revisa que esté bien escrito.'
+                }
+            };
+        }
+
         if (hasPhysical) {
             sessionOptions.shipping_address_collection = {
                 allowed_countries: ['ES']

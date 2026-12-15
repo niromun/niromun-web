@@ -2332,7 +2332,7 @@
                         <div class="gracias-download-box" id="graciasLinksContainer"></div>
                         <p class="gracias-instructions">
                             Pulsa el enlace y elige <strong>Usar plantilla</strong> para guardarla en tu Canva.<br>
-                            Hazlo ahora: el enlace no se env&iacute;a por email. Si lo pierdes, escr&iacute;beme a niromun.nio@gmail.com &hearts;
+                            <span id="graciasEmailNota">Hazlo ahora: el enlace no se env&iacute;a por email. Si lo pierdes, escr&iacute;beme a niromun.nio@gmail.com &hearts;</span>
                         </p>
                     </div>
 
@@ -3123,6 +3123,10 @@
                 }
 
                 renderDigitalLinks(digital);
+                var emailNota = document.getElementById('graciasEmailNota');
+                if (emailNota && r.data.emailEnabled) {
+                    emailNota.textContent = 'También te lo he enviado a tu correo (si no lo ves, mira en spam). Si no te llega, escríbeme a niromun.nio@gmail.com ♡';
+                }
                 setGraciasBlocks({ links: digital.length > 0, physical: physical.length > 0 });
             })
             .catch(function(err) {
